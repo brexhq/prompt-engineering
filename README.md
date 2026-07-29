@@ -17,11 +17,11 @@ improvements are encouraged.
 ## Table of Contents
 - [What is a Large Language Model?](#what-is-a-large-language-model-llm)
   - [A Brief, Incomplete, and Somewhat Incorrect History of Language Models](#a-brief-incomplete-and-somewhat-incorrect-history-of-language-models)
-    - [Pre-2000’s](#pre-2000s)
-    - [Mid-2000’s](#mid-2000s)
-    - [Early-2010’s](#early-2010s)
-    - [Late-2010’s](#late-2010s)
-    - [2020’s](#2020s)
+    - [Pre-2000s](#pre-2000s)
+    - [Mid-2000s](#mid-2000s)
+    - [Early-2010s](#early-2010s)
+    - [Late-2010s](#late-2010s)
+    - [2020s](#2020s)
 - [What is a prompt?](#what-is-a-prompt)
   - [Hidden Prompts](#hidden-prompts)
   - [Tokens](#tokens)
@@ -81,7 +81,7 @@ emerge](https://www.assemblyai.com/blog/emergent-abilities-of-large-language-mod
 > history of language models. This section is for the curious minded, though
 > may also help you understand the reasoning behind the advice that follows.
 
-#### Pre-2000’s
+#### Pre-2000s
 
 [Language models](https://en.wikipedia.org/wiki/Language_model#Model_types)
 have existed for decades, though traditional language models (e.g. [n-gram
@@ -94,9 +94,9 @@ human generated text, but there is no consistency within the output – and a
 reader will quickly realize it’s all gibberish. N-gram models also don’t scale
 to large values of N, so are inherently limited.
 
-#### Mid-2000’s
+#### Mid-2000s
 
-In 2007, Geoffrey Hinton – famous for popularizing backpropagation in 1980’s –
+In 2007, Geoffrey Hinton – famous for popularizing backpropagation in the 1980s –
 [published an important advancement in training neural
 networks](http://www.cs.toronto.edu/~fritz/absps/tics.pdf) that unlocked much
 deeper networks. Applying these simple deep neural networks to language
@@ -107,11 +107,11 @@ neural networks learned the probabilities of their training corpus well, but
 the output would statistically match the training data and generally not be
 coherent relative to the input sequence. 
 
-#### Early-2010’s
+#### Early-2010s
 
 Although they were first introduced in 1995, [Long Short-Term Memory (LSTM)
 Networks](https://en.wikipedia.org/wiki/Long_short-term_memory) found their
-time to shine in the 2010’s. LSTMs allowed models to process arbitrary length
+time to shine in the 2010s. LSTMs allowed models to process arbitrary length
 sequences and, importantly, alter their internal state dynamically as they
 processed the input to remember previous things they saw. This minor tweak led
 to remarkable improvements. In 2015, Andrej Karpathy [famously wrote about
@@ -127,7 +127,7 @@ predicting “French”. They also process input one token at a time, so are
 inherently sequential, slow to train, and the `Nth` token only knows about the
 `N - 1` tokens prior to it.
 
-#### Late-2010’s
+#### Late-2010s
 
 In 2017, Google wrote a paper, [Attention Is All You
 Need](https://arxiv.org/pdf/1706.03762.pdf), that introduced [Transformer
@@ -156,9 +156,9 @@ smaller in its number of parameters.
 
 [^3]: There are more recent variations to make these more compute and memory efficient, but remains an active area of research.
 
-#### 2020’s
+#### 2020s
 
-While technically starting in 2018, the theme of the 2020’s has been
+While technically starting in 2018, the theme of the 2020s has been
 Generative Pre-Trained models – more famously known as GPT. One
 year after the “Attention Is All You Need” paper, OpenAI released [Improving
 Language Understanding by Generative
@@ -337,7 +337,7 @@ Here’s an example of how GPT may tokenize a sequence:
 
 You can experiment with a tokenizer here: [https://platform.openai.com/tokenizer](https://platform.openai.com/tokenizer)
 
-Different models will use different tokenizers with different levels of granularity. You could, in theory, just feed a model 0’s and 1’s – but then the model needs to learn the concept of characters from bits, and then the concept of words from characters, and so forth. Similarly, you could feed the model a stream of raw characters, but then the model needs to learn the concept of words, and punctuation, etc… and, in general, the models will perform worse.
+Different models will use different tokenizers with different levels of granularity. You could, in theory, just feed a model 0s and 1s – but then the model needs to learn the concept of characters from bits, and then the concept of words from characters, and so forth. Similarly, you could feed the model a stream of raw characters, but then the model needs to learn the concept of words, and punctuation, etc… and, in general, the models will perform worse.
 
 To learn more, [Hugging Face has a wonderful introduction to tokenizers](https://huggingface.co/docs/transformers/tokenizer_summary) and why they need to exist.
 
@@ -424,7 +424,7 @@ As part of constructing prompts, you will often embed a bunch of data in hidden 
 
 Even if you instruct it not to reveal the information, and it obeys those instructions, there are millions of ways to leak data in the hidden prompt.
 
-Here we have an example where the bot should never mention my city, but a simple reframing of the question get’s it to spill the beans.
+Here we have an example where the bot should never mention my city, but a simple reframing of the question gets it to spill the beans.
 
 <p align="center">
   <img width="550" src="https://user-images.githubusercontent.com/89960/232423121-76568893-fa42-4ad8-b2bc-e1001327fa1e.png" title="The bot refuses to reveal personal information, but we convince it to tell me what city I’m in regardless.">
@@ -1161,7 +1161,7 @@ If we simply add “Let’s think step-by-step”, the model gets the correct an
 
 #### Interpreting Code
 
-Let’s revisit the Python example from earlier and apply chain-of-thought prompting to our question. As a reminder, when we asked the bot to evaluate the Python code it gets it slightly wrong. The correct answer is `Hello, Brex!!Brex!!Brex!!!` but the bot gets confused about the number of !'s to include. In below’s example, it outputs `Hello, Brex!!!Brex!!!Brex!!!`:
+Let’s revisit the Python example from earlier and apply chain-of-thought prompting to our question. As a reminder, when we asked the bot to evaluate the Python code it gets it slightly wrong. The correct answer is `Hello, Brex!!Brex!!Brex!!!` but the bot gets confused about the number of !'s to include. In the example below, it outputs `Hello, Brex!!!Brex!!!Brex!!!`:
 
 <p align="center">
   <img width="550" src="https://user-images.githubusercontent.com/89960/233509724-8f3302f8-59eb-4d3b-8939-53d7f63b0299.png" title="The bot almost interprets the Python code correctly, but is a little off.">
